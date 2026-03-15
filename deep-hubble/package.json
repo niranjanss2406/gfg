@@ -1,0 +1,14 @@
+{
+  "name": "geeksforgeeks-clone",
+  "version": "1.0.0",
+  "description": "GeeksforGeeks Alternative",
+  "scripts": {
+    "postinstall": "cd server && npm install && cd ../client && npm install",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

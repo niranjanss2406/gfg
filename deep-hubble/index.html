@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeMaster | The Modern Way to Learn</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Mouse Glow Effect -->
+    <div class="cursor-glow"></div>
+
+    <!-- Abstract Background Elements for Aesthetic -->
+    <div class="bg-blur shape-1"></div>
+    <div class="bg-blur shape-2"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-panel">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-icon">&lt;/&gt;</span>
+                Code<span class="text-gradient">Master</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#explore">Explore</a></li>
+                <li><a href="#problems">Problems</a></li>
+                <li><a href="#gfg-lessons">GFG Lessons</a></li>
+                <li><a href="#gfg-courses">GFG Courses</a></li>
+                <li><a href="https://www.geeksforgeeks.org/" target="_blank" style="color: var(--accent-success);">GFG Original</a></li>
+            </ul>
+            <div class="nav-actions">
+                <!-- Notifications -->
+                <div class="notification-container">
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="icon-bell">🔔</i>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </button>
+                    <div class="notification-dropdown hidden" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h4>Notifications</h4>
+                            <button class="mark-read-btn" onclick="markAllRead()">Mark all read</button>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <div class="notification-icon">🎯</div>
+                                <div class="notification-content">
+                                    <p><strong>Daily Goal Reminder</strong></p>
+                                    <span>You have 1 problem left to reach your daily goal!</span>
+                                    <small>2 hours ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <div class="notification-icon">🔥</div>
+                                <div class="notification-content">
+                                    <p><strong>Streak Alert</strong></p>
+                                    <span>You're on a 12-day solving streak! Keep it up!</span>
+                                    <small>1 day ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon">🏆</div>
+                                <div class="notification-content">
+                                    <p><strong>Achievement Unlocked</strong></p>
+                                    <span>You've solved 100+ problems! Congratulations!</span>
+                                    <small>3 days ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input type="text" id="problemSearch" placeholder="Search problems..." class="search-input">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="icon-search">🔍</i>
+                    </button>
+                </div>
+                
+                <!-- Auth Container -->
+                <div id="authContainer">
+                    <button class="btn btn-glass" onclick="openAuthModal('login')">Log In</button>
+                    <button class="btn btn-primary" onclick="openAuthModal('register')">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="exploreView">
+        <!-- Hero Section -->
+        <header class="hero container">
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in-up">Master Algorithms,<br> Not the <span class="text-gradient">Solutions.</span></h1>
+            <p class="hero-subtitle animate-fade-in-up delay-1">
+                A premium, modern platform designed for serious engineers. Solve problems without immediate spoilers, learn optimal approaches, and conquer your next coding interview.
+            </p>
+            <div class="hero-cta animate-fade-in-up delay-2">
+                <a href="#problems" class="btn btn-primary btn-large">Start Practicing</a>
+                <a href="#gfg-lessons" class="btn btn-glass btn-large">Learn Concepts</a>
+                <a href="#gfg-courses" class="btn btn-outline btn-large">View Courses</a>
+            
+            <div class="hero-stats animate-fade-in-up delay-3">
+                <div class="stat-item">
+                    <h3>2,500+</h3>
+                    <p>Curated Problems</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100K+</h3>
+                    <p>Active Users</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Dark Mode</h3>
+                    <p>Default Design</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-image animate-float delay-1">
+            <!-- Mock up snippet for visual flair -->
+            <div class="glass-panel code-snippet-visual">
+                <div class="mac-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <pre><code class="language-js">
+function twoSum(nums, target) {
+  const map = new Map();
+  for(let i = 0; i < nums.length; i++) {
+    const diff = target - nums[i];
+    if(map.has(diff)) {
+      return [map.get(diff), i];
+    }
+    map.set(nums[i], i);
+  }
+}
+                </code></pre>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Section -->
+    <main class="container main-content" id="problems">
+        <!-- Section: Problem List -->
+        <section class="problem-section">
+            <div class="section-header">
+                <h2>Trending <span class="text-gradient">Problems</span></h2>
+                <div class="filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn text-success" data-filter="Beginner">Beginner</button>
+                    <button class="filter-btn text-warning" data-filter="Intermediate">Intermediate</button>
+                    <button class="filter-btn text-danger" data-filter="Advanced">Advanced</button>
+                </div>
+            </div>
+            
+            <div class="problem-grid" id="problemList">
+                <!-- Problems dynamically injected via JS -->
+            </div>
+        </section>
+
+        <!-- Section: GeeksforGeeks Lessons -->
+        <section class="problem-section" id="gfg-lessons" style="margin-top: 4rem;">
+            <div class="section-header">
+                <h2>GeeksforGeeks <span class="text-gradient">Lessons</span></h2>
+                <p style="color: var(--text-secondary);">Visit the original GeeksforGeeks website to learn and solve problems directly.</p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card glass-panel">
+                    <div class="problem-card-header">
+                        <h3>1. Arrays & Strings</h3>
+                        <span class="badge badge-beginner" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-success);">Beginner</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Explore fundamental data structures and practice entry-level algorithmic problems.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>External Link</span>
+                        <a href="https://www.geeksforgeeks.org/explore?category%5B%5D=Arrays&category%5B%5D=Strings&page=1" target="_blank" class="try-btn" style="color: var(--accent-success); font-weight: 600;">Solve on GFG &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel">
+                    <div class="problem-card-header">
+                        <h3>2. Linked List & Trees</h3>
+                        <span class="badge badge-intermediate" style="background: rgba(245, 158, 11, 0.1); color: var(--accent-warning);">Intermediate</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Master linked data structures and trees with comprehensive challenges.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>External Link</span>
+                        <a href="https://www.geeksforgeeks.org/explore?category%5B%5D=Linked%20List&category%5B%5D=Tree&page=1" target="_blank" class="try-btn" style="color: var(--accent-success); font-weight: 600;">Solve on GFG &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel">
+                    <div class="problem-card-header">
+                        <h3>3. Dynamic Programming</h3>
+                        <span class="badge badge-advanced" style="background: rgba(239, 68, 68, 0.1); color: var(--accent-danger);">Advanced</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Tackle complex optimization problems using state transitions and caching.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>External Link</span>
+                        <a href="https://www.geeksforgeeks.org/explore?category%5B%5D=DP&page=1" target="_blank" class="try-btn" style="color: var(--accent-success); font-weight: 600;">Solve on GFG &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel">
+                    <div class="problem-card-header">
+                        <h3>4. Graphs & Traversal</h3>
+                        <span class="badge badge-intermediate" style="background: rgba(245, 158, 11, 0.1); color: var(--accent-warning);">Intermediate</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Learn BFS, DFS, shortest path algorithms, and directed/undirected graphs.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>External Link</span>
+                        <a href="https://www.geeksforgeeks.org/explore?category%5B%5D=Graph&page=1" target="_blank" class="try-btn" style="color: var(--accent-success); font-weight: 600;">Solve on GFG &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel">
+                    <div class="problem-card-header">
+                        <h3>5. Advanced Algorithms</h3>
+                        <span class="badge badge-advanced" style="background: rgba(239, 68, 68, 0.1); color: var(--accent-danger);">Advanced</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Master Greedy approaches, Backtracking, Divide and Conquer, and more.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>External Link</span>
+                        <a href="https://www.geeksforgeeks.org/explore?category%5B%5D=Algorithm&page=1" target="_blank" class="try-btn" style="color: var(--accent-success); font-weight: 600;">Solve on GFG &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel">
+                    <div class="problem-card-header">
+                        <h3>6. System Design Basics</h3>
+                        <span class="badge badge-advanced" style="background: rgba(139, 92, 246, 0.1); color: #c084fc;">Advanced</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Prepare for architecture interviews: scalability, caching, databases, and microservices.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>External Link</span>
+                        <a href="https://www.geeksforgeeks.org/system-design-tutorial/" target="_blank" class="try-btn" style="color: var(--accent-success); font-weight: 600;">Read on GFG &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: GeeksforGeeks Courses -->
+        <section class="problem-section" id="gfg-courses" style="margin-top: 4rem;">
+            <div class="section-header">
+                <h2>GeeksforGeeks Premium <span class="text-gradient">Courses</span></h2>
+                <p style="color: var(--text-secondary);">Master your skills with structured, industry-level courses designed by experts.</p>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card glass-panel" style="border-top: 3px solid var(--accent-primary);">
+                    <div class="problem-card-header">
+                        <h3>DSA to Development</h3>
+                        <span class="badge" style="background: rgba(59, 130, 246, 0.1); color: var(--accent-primary);">Comprehensive</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            A complete program guiding you from zero DSA knowledge to building full-stack applications.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>Self-Paced / Live</span>
+                        <a href="https://practice.geeksforgeeks.org/courses/dsa-to-development-coding-guide" target="_blank" class="try-btn" style="color: var(--accent-primary); font-weight: 600;">View Course &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel" style="border-top: 3px solid var(--accent-warning);">
+                    <div class="problem-card-header">
+                        <h3>Complete Interview Preparation</h3>
+                        <span class="badge badge-warning" style="background: rgba(245, 158, 11, 0.1); color: var(--accent-warning);">Must-Have</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            The ultimate course for cracking tech interviews at top product-based companies.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>Preparation</span>
+                        <a href="https://practice.geeksforgeeks.org/courses/complete-interview-preparation" target="_blank" class="try-btn" style="color: var(--accent-warning); font-weight: 600;">View Course &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel" style="border-top: 3px solid #c084fc;">
+                    <div class="problem-card-header">
+                        <h3>Mastering System Design</h3>
+                        <span class="badge" style="background: rgba(139, 92, 246, 0.1); color: #c084fc;">Advanced Setup</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Learn LLD and HLD concepts, design patterns, and case studies for scalable systems.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>Architecture</span>
+                        <a href="https://practice.geeksforgeeks.org/courses/system-design" target="_blank" class="try-btn" style="color: #c084fc; font-weight: 600;">View Course &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel" style="border-top: 3px solid var(--accent-success);">
+                    <div class="problem-card-header">
+                        <h3>Data Science Live</h3>
+                        <span class="badge badge-beginner" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-success);">Live Classes</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Build your career in Data Science covering Python, stats, EDA, and predictive modeling.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>Analytics</span>
+                        <a href="https://practice.geeksforgeeks.org/courses/data-science-live" target="_blank" class="try-btn" style="color: var(--accent-success); font-weight: 600;">View Course &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel" style="border-top: 3px solid var(--accent-danger);">
+                    <div class="problem-card-header">
+                        <h3>Full Stack Web Development</h3>
+                        <span class="badge badge-advanced" style="background: rgba(239, 68, 68, 0.1); color: var(--accent-danger);">MERN Stack</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Learn frontend and backend development with MongoDB, Express.js, React, and Node.js.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>Development</span>
+                        <a href="https://practice.geeksforgeeks.org/courses/full-stack-node" target="_blank" class="try-btn" style="color: var(--accent-danger); font-weight: 600;">View Course &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="problem-card glass-panel" style="border-top: 3px solid #06b6d4;">
+                    <div class="problem-card-header">
+                        <h3>Machine Learning</h3>
+                        <span class="badge" style="background: rgba(6, 182, 212, 0.1); color: #06b6d4;">AI/ML</span>
+                    </div>
+                    <div class="problem-card-body">
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                            Dive deep into algorithms, neural networks, and supervised/unsupervised learning.
+                        </p>
+                    </div>
+                    <div class="problem-card-meta">
+                        <span>Advanced Math</span>
+                        <a href="https://practice.geeksforgeeks.org/courses/machine-learning" target="_blank" class="try-btn" style="color: #06b6d4; font-weight: 600;">View Course &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Code Editor Mock -->
+        <section class="editor-section" id="workspace">
+            <div class="section-header">
+                <h2>Interactive <span class="text-gradient">Workspace</span></h2>
+                <p>Focus on solving. Reveal the solution only when you are truly ready.</p>
+            </div>
+
+            <div class="workspace-container glass-panel">
+                <div class="problem-statement">
+                    <div class="problem-meta">
+                        <h3>1. Two Sum</h3>
+                        <span class="badge badge-easy">Easy</span>
+                    </div>
+                    <p class="description">
+                        Given an array of integers <code>nums</code> and an integer <code>target</code>, return indices of the two numbers such that they add up to <code>target</code>.
+                    </p>
+                    <p class="description">
+                        You may assume that each input would have exactly one solution, and you may not use the same element twice.
+                    </p>
+                    <div class="example">
+                        <strong>Example 1:</strong>
+                        <pre><code>Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].</code></pre>
+                    </div>
+                    
+                    <div class="solution-container">
+                        <button id="toggleSolutionBtn" class="btn btn-glass solution-btn">
+                            <i class="icon-eye"></i> Show Solution
+                        </button>
+                        <div id="solutionContent" class="solution-content hidden">
+                            <h4>Optimal Approach (O(n))</h4>
+                            <p>We can use a HashMap to store the numbers we've seen so far and their indices. As we iterate through the array, we check if the difference <code>(target - current number)</code> exists in the map.</p>
+                            <pre><code class="language-js">
+// JavaScript Implementation
+const twoSum = (nums, target) => {
+    const map = new Map();
+    for(let i = 0; i < nums.length; i++) {
+        const diff = target - nums[i];
+        
+        if(map.has(diff)) {
+            return [map.get(diff), i];
+        }
+        
+        map.set(nums[i], i);
+    }
+};
+                            </code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <select class="lang-select" id="langSelect">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                        </select>
+                        <div class="editor-actions">
+                            <button class="btn btn-glass btn-sm" id="runCodeBtn">Run Code <i class="icon-play"></i></button>
+                        </div>
+                    </div>
+                    <div class="editor-body">
+                        <textarea class="code-input" id="codeInput" spellcheck="false" placeholder="Write your code here..."></textarea>
+                    </div>
+                    <!-- Output Console -->
+                    <div class="output-console">
+                        <div class="console-header">Console Output</div>
+                        <pre class="console-body" id="consoleOutput">Run your code to see the output here...</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard View (Hidden by Default) -->
+    <div id="dashboardView" class="container hidden" style="padding-top: 100px; min-height: 100vh;">
+        <div class="section-header" style="text-align: left;">
+            <h2>Your <span class="text-gradient">Dashboard</span></h2>
+            <p>Welcome back! Check out your stats and recent activity.</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- Quick Actions -->
+            <div class="quick-actions glass-panel" style="grid-column: 1 / -1; padding: 2rem; margin-bottom: 1rem;">
+                <h4 style="margin-bottom: 1.5rem;">Quick Actions</h4>
+                <div class="quick-actions-grid">
+                    <button class="quick-action-btn" onclick="showExploreView()">
+                        <div class="action-icon">🎯</div>
+                        <span>Solve Problems</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="document.querySelector('#gfg-lessons').scrollIntoView({behavior: 'smooth'})">
+                        <div class="action-icon">📚</div>
+                        <span>Learn Concepts</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="document.querySelector('#gfg-courses').scrollIntoView({behavior: 'smooth'})">
+                        <div class="action-icon">🎓</div>
+                        <span>View Courses</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="showGoalModal()">
+                        <div class="action-icon">🎯</div>
+                        <span>Set Goals</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="openAuthModal('login')">
+                        <div class="action-icon">👥</div>
+                        <span>Find Friends</span>
+                    </button>
+                    <button class="quick-action-btn" onclick="showLoginUsageModal()">
+                        <div class="action-icon">📈</div>
+                        <span>Usage Stats</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Stats Row -->
+            <div class="stat-card glass-panel" style="padding: 2rem;">
+                <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Global Rank</h4>
+                <h2 style="font-size: 2.5rem; color: var(--accent-primary);">14,204</h2>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">↑ 342 from last week</p>
+            </div>
+            <div class="stat-card glass-panel" style="padding: 2rem;">
+                <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Problems Solved</h4>
+                <h2 style="font-size: 2.5rem; color: var(--accent-success);">142 <span style="font-size: 1rem; color: var(--text-muted);">/ 2500</span></h2>
+                <div class="progress-bar" style="margin-top: 1rem;">
+                    <div class="progress-fill" style="width: 5.7%; background: var(--accent-success);"></div>
+                </div>
+            </div>
+            <div class="stat-card glass-panel" style="padding: 2rem;">
+                <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Current Streak</h4>
+                <h2 style="font-size: 2.5rem; color: var(--accent-warning);">12 <span style="font-size: 1rem; color: var(--text-muted);">Days</span></h2>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Keep it up! 🔥</p>
+            </div>
+            <div class="stat-card glass-panel" style="padding: 2rem;">
+                <h4 style="color: var(--text-secondary); margin-bottom: 0.5rem;">Time Today</h4>
+                <h2 style="font-size: 2.5rem; color: var(--accent-secondary);">2.5h</h2>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Goal: 3h</p>
+            </div>
+            
+            <!-- Progress by Difficulty -->
+            <div class="progress-card glass-panel" style="grid-column: span 2; padding: 2rem;">
+                <h4 style="margin-bottom: 1.5rem;">Progress by Difficulty</h4>
+                <div class="progress-items">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span class="difficulty-dot easy"></span>
+                            <span>Easy</span>
+                            <span class="progress-count">45/800</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 5.6%; background: var(--accent-success);"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span class="difficulty-dot medium"></span>
+                            <span>Medium</span>
+                            <span class="progress-count">67/1200</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 5.6%; background: var(--accent-warning);"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span class="difficulty-dot hard"></span>
+                            <span>Hard</span>
+                            <span class="progress-count">30/500</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 6%; background: var(--accent-danger);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="activity-card glass-panel" style="grid-column: span 2; padding: 2rem;">
+                <h4 style="margin-bottom: 1.5rem;">Recent Activity</h4>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon solved"></div>
+                        <div class="activity-content">
+                            <p><strong>Solved:</strong> Two Sum (Easy)</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon solved"></div>
+                        <div class="activity-content">
+                            <p><strong>Solved:</strong> Valid Parentheses (Easy)</p>
+                            <span class="activity-time">5 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon attempted"></div>
+                        <div class="activity-content">
+                            <p><strong>Attempted:</strong> Merge Two Sorted Lists (Easy)</p>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon solved"></div>
+                        <div class="activity-content">
+                            <p><strong>Solved:</strong> Maximum Subarray (Medium)</p>
+                            <span class="activity-time">2 days ago</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-glass btn-sm" style="margin-top: 1rem; width: 100%;">View All Activity</button>
+            </div>
+            
+            <!-- Achievements -->
+            <div class="achievements-card glass-panel" style="padding: 2rem;">
+                <h4 style="margin-bottom: 1.5rem;">Achievements</h4>
+                <div class="achievements-grid">
+                    <div class="achievement unlocked">
+                        <div class="achievement-icon">🎯</div>
+                        <div class="achievement-content">
+                            <h5>First Solve</h5>
+                            <p>Solved your first problem</p>
+                        </div>
+                    </div>
+                    <div class="achievement unlocked">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-content">
+                            <h5>Streak Master</h5>
+                            <p>7-day solving streak</p>
+                        </div>
+                    </div>
+                    <div class="achievement unlocked">
+                        <div class="achievement-icon">💯</div>
+                        <div class="achievement-content">
+                            <h5>Century Club</h5>
+                            <p>Solved 100+ problems</p>
+                        </div>
+                    </div>
+                    <div class="achievement locked">
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-content">
+                            <h5>Top 1000</h5>
+                            <p>Reach top 1000 globally</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Login Usage Stats -->
+            <div class="login-usage-card glass-panel" style="padding: 2rem;">
+                <h4 style="margin-bottom: 1.5rem;">Login Usage</h4>
+                <div class="login-stats-grid">
+                    <div class="login-stat">
+                        <div class="stat-icon">🕒</div>
+                        <div class="stat-content">
+                            <h5>Last Login</h5>
+                            <p id="lastLoginTime">2 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="login-stat">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <h5>Total Sessions</h5>
+                            <p id="totalSessions">47 sessions</p>
+                        </div>
+                    </div>
+                    <div class="login-stat">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <h5>Avg. Session</h5>
+                            <p id="avgSessionTime">2.3 hours</p>
+                        </div>
+                    </div>
+                    <div class="login-stat">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <h5>Login Streak</h5>
+                            <p id="loginStreak">7 days</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="login-history" style="margin-top: 2rem;">
+                    <h5 style="margin-bottom: 1rem;">Recent Login History</h5>
+                    <div class="login-history-list" id="loginHistoryList">
+                        <!-- Login history will be populated by JavaScript -->
+                    </div>
+                    <div class="login-insights" style="margin-top: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.02); border-radius: 8px;">
+                        <h6 style="margin-bottom: 0.75rem; color: var(--accent-primary);">📊 Usage Insights</h6>
+                        <div class="insights-list">
+                            <div class="insight-item">
+                                <span class="insight-label">Most active day:</span>
+                                <span class="insight-value" id="mostActiveDay">Wednesday</span>
+                            </div>
+                            <div class="insight-item">
+                                <span class="insight-label">Peak hours:</span>
+                                <span class="insight-value" id="peakHours">2-4 PM</span>
+                            </div>
+                            <div class="insight-item">
+                                <span class="insight-label">Preferred device:</span>
+                                <span class="insight-value" id="preferredDevice">Windows PC</span>
+                            </div>
+                        </div>
+                        <div class="login-chart" style="margin-top: 1rem;">
+                            <h6 style="margin-bottom: 0.5rem; font-size: 0.85rem;">Weekly Activity</h6>
+                            <div class="weekly-chart" id="weeklyChart">
+                                <div class="chart-bar" style="height: 40%;" title="Mon: 2 logins"></div>
+                                <div class="chart-bar" style="height: 60%;" title="Tue: 3 logins"></div>
+                                <div class="chart-bar" style="height: 80%;" title="Wed: 4 logins"></div>
+                                <div class="chart-bar" style="height: 50%;" title="Thu: 2.5 logins"></div>
+                                <div class="chart-bar" style="height: 70%;" title="Fri: 3.5 logins"></div>
+                                <div class="chart-bar" style="height: 30%;" title="Sat: 1.5 logins"></div>
+                                <div class="chart-bar" style="height: 20%;" title="Sun: 1 login"></div>
+                            </div>
+                            <div class="chart-labels">
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                                <span>Sun</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Heatmap (Full width) -->
+            <div class="heatmap-card glass-panel" style="grid-column: 1 / -1; padding: 2rem; margin-top: 1rem;">
+                <div class="heatmap-header">
+                    <h4>Activity Heatmap</h4>
+                    <div class="heatmap-legend">
+                        <span>Less</span>
+                        <div class="legend-colors">
+                            <div class="legend-color" style="background: rgba(255, 255, 255, 0.05);"></div>
+                            <div class="legend-color" style="background: rgba(56, 189, 248, 0.3);"></div>
+                            <div class="legend-color" style="background: rgba(56, 189, 248, 0.6);"></div>
+                            <div class="legend-color" style="background: rgba(56, 189, 248, 1);"></div>
+                            <div class="legend-color" style="background: rgba(129, 140, 248, 1);"></div>
+                        </div>
+                        <span>More</span>
+                    </div>
+                </div>
+                <div class="heatmap-grid" id="heatmapGrid">
+                    <!-- Javascript will populate this with standard div squares -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">&lt;/&gt;</span> codeMaster
+                <p>A better way to learn Data Structures and Algorithms.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+            <h2 id="modalTitle">Welcome Back</h2>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="usernameInput" required placeholder="Enter username" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="passwordInput" required placeholder="Enter password" />
+                </div>
+                <p id="authError" class="text-danger hidden" style="font-size: 0.85rem; margin-top: 0.5rem;"></p>
+                <button type="submit" id="authSubmitBtn" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Log In</button>
+            </form>
+            <p class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span> 
+                <a href="#" onclick="toggleAuthMode()" id="authSwitchLink">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
